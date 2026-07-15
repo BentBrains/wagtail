@@ -17,8 +17,8 @@ from wagtail.contrib.frontend_cache.backends import (
     HTTPBackend,
 )
 from wagtail.contrib.frontend_cache.utils import get_backends
-from wagtail.models import Page
 from wagtail.test.testapp.models import EventIndex, EventPage
+from wagtail.test.utils import Page, PageFixturesMixin
 
 from .utils import (
     PurgeBatch,
@@ -486,7 +486,7 @@ class MockCloudflareBackend(CloudflareBackend):
         }
     },
 )
-class TestCachePurgingFunctions(TestCase):
+class TestCachePurgingFunctions(PageFixturesMixin, TestCase):
     fixtures = ["test.json"]
 
     def setUp(self):
@@ -677,7 +677,7 @@ class TestCloudflareCachePurgingFunctions(TestCase):
         },
     }
 )
-class TestCachePurgingSignals(TestCase):
+class TestCachePurgingSignals(PageFixturesMixin, TestCase):
     fixtures = ["test.json"]
 
     def setUp(self):
@@ -767,7 +767,7 @@ class TestCachePurgingSignals(TestCase):
         )
 
 
-class TestPurgeBatchClass(TestCase):
+class TestPurgeBatchClass(PageFixturesMixin, TestCase):
     # Tests the .add_*() methods on PurgeBatch. The .purge() method is tested
     # by TestCachePurgingFunctions.test_purge_batch above
 

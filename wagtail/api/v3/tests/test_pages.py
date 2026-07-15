@@ -2,10 +2,10 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from wagtail.api.v3.tests.base import TestV3Base
-from wagtail.models import Locale, Page, Site
+from wagtail.models import Locale, Site
 from wagtail.models.view_restrictions import BaseViewRestriction
 from wagtail.test.demosite import models
-from wagtail.test.utils import WagtailTestUtils
+from wagtail.test.utils import Page, PageFixturesMixin, WagtailTestUtils
 
 
 def get_total_page_count():
@@ -19,7 +19,7 @@ def get_total_page_count():
     )
 
 
-class TestV3PageListing(TestV3Base, WagtailTestUtils, TestCase):
+class TestV3PageListing(PageFixturesMixin, TestV3Base, WagtailTestUtils, TestCase):
     fixtures = ["demosite.json"]
 
     def get_response(self, **params):
@@ -151,7 +151,7 @@ class TestV3PageListing(TestV3Base, WagtailTestUtils, TestCase):
         self.assertLessEqual(len(content["items"]), 5)
 
 
-class TestV3PageDetail(WagtailTestUtils, TestCase):
+class TestV3PageDetail(PageFixturesMixin, WagtailTestUtils, TestCase):
     fixtures = ["demosite.json"]
 
     def test_detail(self):

@@ -49,7 +49,7 @@ from wagtail.test.testapp.models import (
     SnippetChooserModel,
     VariousOnDeleteModel,
 )
-from wagtail.test.utils import WagtailTestUtils
+from wagtail.test.utils import PageFixturesMixin, WagtailTestUtils
 from wagtail.test.utils.template_tests import AdminTemplateTestUtils
 from wagtail.utils.timestamps import render_timestamp
 
@@ -613,7 +613,9 @@ class TestFilterSetClass(BaseSnippetViewSetTests):
 
 
 @tag("transaction")
-class TestFilterSetClassSearch(WagtailTestUtils, TransactionTestCase):
+class TestFilterSetClassSearch(
+    PageFixturesMixin, WagtailTestUtils, TransactionTestCase
+):
     fixtures = ["test_empty.json"]
 
     def setUp(self):

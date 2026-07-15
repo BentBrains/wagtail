@@ -38,7 +38,6 @@ from wagtail.images.views.images import BulkActionsColumn, ImagesFilterSet
 from wagtail.models import (
     Collection,
     GroupCollectionPermission,
-    Page,
     UploadedFile,
     get_root_collection_id,
 )
@@ -48,7 +47,7 @@ from wagtail.test.testapp.models import (
     EventPage,
     VariousOnDeleteModel,
 )
-from wagtail.test.utils import WagtailTestUtils
+from wagtail.test.utils import Page, PageFixturesMixin, WagtailTestUtils
 from wagtail.test.utils.template_tests import AdminTemplateTestUtils
 from wagtail.test.utils.timestamps import local_datetime
 
@@ -718,7 +717,9 @@ class TestBulkActionsColumn(WagtailTestUtils, TestCase):
 
 
 @tag("transaction")
-class TestImageIndexViewSearch(WagtailTestUtils, TransactionTestCase):
+class TestImageIndexViewSearch(
+    PageFixturesMixin, WagtailTestUtils, TransactionTestCase
+):
     fixtures = ["test_empty.json"]
 
     def setUp(self):
@@ -899,7 +900,9 @@ class TestImageIndexViewSearch(WagtailTestUtils, TransactionTestCase):
 
 
 @tag("transaction")
-class TestImageListingResultsView(WagtailTestUtils, TransactionTestCase):
+class TestImageListingResultsView(
+    PageFixturesMixin, WagtailTestUtils, TransactionTestCase
+):
     fixtures = ["test_empty.json"]
 
     def setUp(self):
@@ -2357,7 +2360,9 @@ class TestImageChooserView(WagtailTestUtils, TestCase):
 
 
 @tag("transaction")
-class TestImageChooserViewSearch(WagtailTestUtils, TransactionTestCase):
+class TestImageChooserViewSearch(
+    PageFixturesMixin, WagtailTestUtils, TransactionTestCase
+):
     fixtures = ["test_empty.json"]
 
     def setUp(self):

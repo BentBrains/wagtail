@@ -15,11 +15,11 @@ from wagtail.documents import (
 from wagtail.images.tests.utils import get_test_image_file
 from wagtail.models import Collection, GroupCollectionPermission
 from wagtail.test.testapp.models import CustomDocument, ReimportedDocumentModel
-from wagtail.test.utils import WagtailTestUtils
+from wagtail.test.utils import PageFixturesMixin, WagtailTestUtils
 
 
 @tag("transaction")
-class TestDocumentQuerySet(TransactionTestCase):
+class TestDocumentQuerySet(PageFixturesMixin, TransactionTestCase):
     fixtures = ["test_empty.json"]
 
     def test_search_method(self):
@@ -171,7 +171,7 @@ class TestDocumentFilenameProperties(TestCase):
 
 
 @tag("transaction")
-class TestFilesDeletedForDefaultModels(TransactionTestCase):
+class TestFilesDeletedForDefaultModels(PageFixturesMixin, TransactionTestCase):
     """
     Because we expect file deletion to only happen once a transaction is
     successfully committed, we must run these tests using TransactionTestCase
